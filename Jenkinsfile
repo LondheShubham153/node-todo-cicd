@@ -1,11 +1,11 @@
 pipeline{
-    agent { label 'dev-server' }
+    agent { label 'agent-1' }
     
     stages{
         stage("Code Clone"){
             steps{
                 echo "Code Clone Stage"
-                git url: "https://github.com/LondheShubham153/node-todo-cicd.git", branch: "master"
+                git url: "https://github.com/pratyushsingha/node-todo-cicd.git", branch: "pratyush_jenkins"
             }
         }
         stage("Code Build & Test"){
@@ -28,6 +28,7 @@ pipeline{
         }
         stage("Deploy"){
             steps{
+                echo "Deploy Stage"
                 sh "docker compose down && docker compose up -d --build"
             }
         }
